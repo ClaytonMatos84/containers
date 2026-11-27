@@ -7,3 +7,5 @@
 /postgres/volumes
 /mongodb/.env
 /mongodb/volumes
+/litellm/.env
+/litellm/volumes
