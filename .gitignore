@@ -9,3 +9,5 @@
 /mongodb/volumes
 /litellm/.env
 /litellm/volumes
+/hermes/.env
+/hermes/volumes

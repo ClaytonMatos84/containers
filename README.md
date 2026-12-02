@@ -4,6 +4,7 @@ Este repositório contém ambientes prontos para uso local de diversos serviços
 
 ## Serviços Disponíveis
 
+- **Hermes Agent**: Agente autônomo com dashboard web e gateway OpenAI-compatible.
 - **Litellm**: Gateway para models, tools e agentes
 - **MongoDB**: Banco de dados NoSQL orientado a documentos.
 - **MySQL**: Banco de dados relacional amplamente utilizado.
@@ -17,6 +18,7 @@ Este repositório contém ambientes prontos para uso local de diversos serviços
 Cada serviço possui seu próprio diretório com arquivos `docker-compose.yml` e `Makefile` para facilitar a inicialização e gerenciamento dos containers. Alguns serviços possuem o diretório de `volumes` na própria pasta para persistência de dados.
 
 ```
+hermes/
 litellm/
 mongodb/
 mysql/

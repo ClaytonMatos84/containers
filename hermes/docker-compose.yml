@@ -1,0 +1,28 @@
+services:
+    hermes:
+        image: nousresearch/hermes-agent:latest
+        container_name: hermes
+        command: gateway run
+        ports:
+            - "8642:8642"   # Gateway API (OpenAI-compatible) + health
+            - "9119:9119"   # Web dashboard
+        volumes:
+            - ./volumes:/opt/data
+        environment:
+            TZ: America/Sao_Paulo
+            HERMES_UID: ${HERMES_UID:-10000}
+            HERMES_GID: ${HERMES_GID:-10000}
+            HERMES_DASHBOARD: "1"
+            HERMES_DASHBOARD_HOST: "0.0.0.0"
+            HERMES_DASHBOARD_PORT: "9119"
+            HERMES_DASHBOARD_BASIC_AUTH_USERNAME: ${HERMES_DASHBOARD_BASIC_AUTH_USERNAME}
+            HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: ${HERMES_DASHBOARD_BASIC_AUTH_PASSWORD}
+            HERMES_DASHBOARD_BASIC_AUTH_SECRET: ${HERMES_DASHBOARD_BASIC_AUTH_SECRET}
+            API_SERVER_HOST: "0.0.0.0"
+        restart: unless-stopped
+        networks:
+            - hermes_network
+
+networks:
+    hermes_network:
+        driver: bridge
